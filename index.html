@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humein Tumse Pyaar Kitna 🎵</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --warm-cream: #fff9f0;
+            --vinyl-black: #2c2c2c;
+            --rose-red: #d62828;
+            --pasta-yellow: #ffb703;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--warm-cream);
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        #bg-elements { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+
+        .floating {
+            position: absolute;
+            animation: float 6s linear infinite;
+            font-size: 25px;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        .card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            z-index: 10;
+            width: 85%;
+            max-width: 400px;
+            border: 1px solid #eee;
+            position: relative;
+        }
+
+        .vinyl {
+            width: 80px;
+            animation: spin 4s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--rose-red); font-size: 2.2rem; margin: 10px 0; }
+
+        .lyrics {
+            font-style: italic;
+            color: #555;
+            font-size: 0.9rem;
+            margin: 15px 0;
+            line-height: 1.4;
+        }
+
+        .foody-lines {
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--vinyl-black);
+            margin: 20px 0;
+            border-left: 4px solid var(--pasta-yellow);
+        }
+
+        .btn-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            height: 80px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Playfair Display';
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn { background-color: var(--rose-red); color: white; }
+        #noBtn { background-color: #eee; color: #888; position: absolute; right: 50px; }
+
+        .success-msg { display: none; animation: fadeIn 1s forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="bg-elements"></div>
+
+    <div class="card" id="mainCard">
+        <img src="https://cdn-icons-png.flaticon.com/512/1754/1754593.png" class="vinyl" alt="vinyl">
+        
+        <div id="proposeContent">
+            <h1>O Mere Dil Ke Chain...</h1>
+            
+            <div class="lyrics">
+                "Humein tumse pyaar kitna, yeh hum nahi jaante,<br>
+                Magar jee nahi sakte tumhaare bina..."
+            </div>
+
+            <div class="foody-lines">
+                Life with you is like a perfectly cooked <b>Extra Cheese Pizza</b> 🍕—warm, comforting, and I never want to share it. <br><br>
+                I promise to love you even more than I love <b>sleeping on Sunday afternoons</b> 😴.
+            </div>
+
+            <p>Ready to be my permanent 2 AM snack partner?</p>
+
+            <div class="btn-container">
+                <button id="yesBtn" class="btn" onclick="celebrate()">YES!</button>
+                <button id="noBtn" class="btn" ontouchstart="runAway()" onclick="runAway()">NO</button>
+            </div>
+        </div>
+
+        <div id="successView" class="success-msg">
+            <h1 style="font-size: 3rem;">❤️</h1>
+            <h2>"Pal pal dil ke paas tum rehti ho..."</h2>
+            <p>Get ready for a lifetime of naps, snacks, and Kishore Da on repeat!</p>
+        </div>
+    </div>
+
+    <script>
+        // Floating Food, Music and Sleep icons
+        function createFloats() {
+            const container = document.getElementById('bg-elements');
+            const icons = ['🍕', '🎵', '💤', '🍔', '🎸', '🍦', '🛌'];
+            
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('floating');
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 6000);
+            }, 400);
+        }
+
+        // Runaway NO button for Mobile
+        function runAway() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight - 50);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+
+            const yesBtn = document.getElementById('yesBtn');
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 2) + 'px';
+            yesBtn.style.padding = (currentSize + 2) + 'px ' + ((currentSize + 2) * 2) + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('proposeContent').style.display = 'none';
+            document.getElementById('successView').style.display = 'block';
+            document.body.style.backgroundColor = "#ffccd5";
+        }
+
+        createFloats();
+    </script>
+</body>
+</html>
